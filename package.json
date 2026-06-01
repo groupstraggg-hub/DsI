@@ -1,0 +1,12 @@
+{
+  "name": "dsi-defender-security-integrator",
+  "version": "1.0.0",
+  "description": "International platform for industrial and technological projects in Europe",
+  "keywords": ["consulting", "integration", "industrial", "europe", "multilingual"],
+  "author": "DSI Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/groupstraggg-hub/DSI"
+  }
+}

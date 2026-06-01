@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSI | Defender Security Integrator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: radial-gradient(circle at top, #0F0F18, #07070C);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #E6E9F0;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        .section {
+            margin-bottom: 100px;
+        }
+        .gold-text { color: #D4AF37; font-weight: 600; }
+        .gold-border {
+            border-left: 4px solid #D4AF37;
+            padding-left: 24px;
+        }
+        .badge-gold {
+            background: rgba(212,175,55,0.1);
+            color: #D4AF37;
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            display: inline-block;
+            border: 1px solid rgba(212,175,55,0.25);
+            margin: 4px;
+        }
+        h1 {
+            font-size: 72px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.05;
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 44px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .service-card {
+            background: linear-gradient(145deg, #11111A, #0B0B12);
+            border: 1px solid #1E1E2A;
+            border-radius: 28px;
+            padding: 28px;
+            transition: 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212,175,55,0.4);
+        }
+        .btn-gold {
+            background: #D4AF37;
+            color: #0A0A0F;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+        .btn-gold:hover {
+            transform: scale(1.05);
+        }
+        .btn-outline {
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 14px 30px;
+            border-radius: 50px;
+            transition: 0.3s;
+            cursor: pointer;
+            background: transparent;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: rgba(212,175,55,0.1);
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+        header {
+            background: rgba(15,15,24,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212,175,55,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+        }
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #D4AF37, #F0E68C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav a {
+            color: #E6E9F0;
+            text-decoration: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .nav a:hover {
+            color: #D4AF37;
+        }
+        .lang-selector {
+            display: flex;
+            gap: 8px;
+            border-left: 1px solid rgba(212,175,55,0.2);
+            padding-left: 20px;
+        }
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(212,175,55,0.3);
+            color: #D4AF37;
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+        .lang-btn.active {
+            background: rgba(212,175,55,0.2);
+        }
+        .lang-btn:hover {
+            background: rgba(212,175,55,0.15);
+        }
+        input, textarea {
+            background: #11111A;
+            border: 1px solid #1E1E2A;
+            color: #E6E9F0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin: 10px 0;
+            width: 100%;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #666;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #1E1E2A;
+        }
+        th {
+            background: rgba(212,175,55,0.05);
+            color: #D4AF37;
+        }
+        @media(max-width:900px){
+            h1 { font-size: 42px; }
+            h2 { font-size: 30px; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .container { padding: 30px 20px; }
+            .nav { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">DSI</div>
+        <div class="nav">
+            <a href="#" data-section="home" data-key="nav_home">Home</a>
+            <a href="#" data-section="services" data-key="nav_services">Services</a>
+            <a href="#" data-section="offers" data-key="nav_offers">Offers</a>
+            <a href="#" data-section="contacts" data-key="nav_contacts">Contacts</a>
+            <a href="#" id="adminLink" style="display:none;" data-section="admin" data-key="nav_admin">Admin</a>
+            <div class="lang-selector">
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="uk">UA</button>
+                <button class="lang-btn" data-lang="ar">AR</button>
+                <button class="lang-btn" data-lang="pl">PL</button>
+                <button class="lang-btn" data-lang="de">DE</button>
+                <button class="lang-btn" data-lang="fr">FR</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="home-section" class="section">
+        <div class="container">
+            <h1 data-key="home_title">Technology. Partnership. Integration.</h1>
+            <p style="font-size:20px; color:#B0B3BA; margin-bottom:40px;" data-key="home_subtitle">International platform for industrial and technological projects in Europe.</p>
+            <div class="grid-2">
+                <div class="service-card">
+                    <h3 data-key="home_who_title">Who we are</h3>
+                    <p style="color:#999;" data-key="home_who_text">Team of technical consultants and project managers.</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-key="home_value_title">Our value</h3>
+                    <p style="color:#999;" data-key="home_value_text">Reducing risks at the intersection of jurisdictions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services-section" class="section" style="display:none;">
+        <div class="container">
+            <h2 data-key="services_title">What we do</h2>
+            <div class="grid-3">
+                <div class="service-card" data-key="service1">Technical audit</div>
+                <div class="service-card" data-key="service2">Integration architecture</div>
+                <div class="service-card" data-key="service3">Technical documentation</div>
+                <div class="service-card" data-key="service4">Project coordination</div>
+                <div class="service-card" data-key="service5">Project management</div>
+                <div class="service-card" data-key="service6">Quality supervision</div>
+            </div>
+            <h2 style="margin-top:80px;" data-key="hubs_title">Logistics hubs</h2>
+            <div class="grid-3">
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Warsaw</div>
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Hamburg</div>
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Prague</div>
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Bratislava</div>
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Rotterdam</div>
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Milan</div>
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Valencia</div>
+                <div class="service-card" style="text-align:center; display:flex; align-items:center; justify-content:center;">Istanbul</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offers-section" class="section" style="display:none;">
+        <div class="container">
+            <h2 data-key="offers_title">Offers</h2>
+            <div id="offersAccessArea">
+                <div id="passwordPrompt">
+                    <input type="password" id="accessPassword" placeholder="Password">
+                    <button class="btn-gold" id="submitPasswordBtn" data-key="login_btn">Login</button>
+                    <p style="margin-top:20px;"><a href="#" id="requestAccessBtn" style="color:#D4AF37; text-decoration:none;" data-key="request_access">Request access</a></p>
+                </div>
+                <div id="offersListArea" style="display:none;">
+                    <div id="offersListContainer"></div>
+                    <button class="btn-outline" id="logoutOffersBtn" style="margin-top:20px;" data-key="logout_btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts-section" class="section" style="display:none;">
+        <div class="container">
+            <h2 data-key="contacts_title">Contacts</h2>
+            <div class="grid-2">
+                <div class="service-card">
+                    <h3>Telegram</h3>
+                    <p><a href="https://t.me/def_integrator" style="color:#D4AF37;">@def_integrator</a></p>
+                    <h3 style="margin-top:20px;">Email</h3>
+                    <p>group.strag@gmail.com</p>
+                </div>
+                <div class="service-card">
+                    <h3 data-key="office_title">Office</h3>
+                    <p data-key="office_location">Warsaw, Poland</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin-section" class="section" style="display:none;">
+        <div class="container">
+            <h2 data-key="admin_title">Admin Panel</h2>
+            <div id="adminAuth">
+                <input type="password" id="adminPass" placeholder="Master password">
+                <button class="btn-gold" id="adminLoginBtn" data-key="login_btn">Login</button>
+            </div>
+            <div id="adminPanel" style="display:none; margin-top:40px;">
+                <div class="service-card">
+                    <h3 data-key="upload_offer">Upload offer</h3>
+                    <input type="text" id="offerTitle" placeholder="Title">
+                    <textarea id="offerDesc" placeholder="Description"></textarea>
+                    <input type="file" id="offerFile">
+                    <button class="btn-gold" id="uploadOfferBtn" style="display:block; margin-top:10px;" data-key="upload_btn">Upload</button>
+                </div>
+                <div class="service-card" style="margin-top:30px;">
+                    <h3 data-key="backup_title">Backup</h3>
+                    <button class="btn-outline" id="backupBtn" data-key="backup_download">Download backup</button>
+                    <input type="file" id="restoreFileInput" accept=".json" style="display:none;">
+                    <button class="btn-outline" id="restoreBtn" style="margin-left:10px;" data-key="backup_restore">Restore from backup</button>
+                </div>
+                <div class="service-card" style="margin-top:30px;">
+                    <h3 data-key="offers_list_title">Offers list</h3>
+                    <div id="adminOffersList"></div>
+                </div>
+                <div class="service-card" style="margin-top:30px;">
+                    <h3 data-key="requests_title">Access requests</h3>
+                    <div id="accessRequestsList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="accessModal" style="display:none; position:fixed; top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;justify-content:center;align-items:center;z-index:2000;">
+    <div style="background:#0F0F18; padding:40px; border-radius:24px; max-width:400px; border:1px solid #1E1E2A;">
+        <h3 data-key="request_access_title">Request access</h3>
+        <input type="text" id="reqName" placeholder="Name">
+        <input type="text" id="reqCompany" placeholder="Company">
+        <input type="email" id="reqEmail" placeholder="Email">
+        <button class="btn-gold" id="sendRequestBtn" style="display:block; width:100%; margin-top:20px;" data-key="send_btn">Send</button>
+        <button id="closeModalBtn" style="margin-top:10px; width:100%; background:transparent; border:1px solid #D4AF37; color:#D4AF37; padding:10px; border-radius:8px; cursor:pointer;" data-key="close_btn">Close</button>
+    </div>
+</div>
+
+<footer style="background:#0A0A0F; border-top:1px solid rgba(212,175,55,0.1); padding:40px; text-align:center; color:#666;">
+    <p>&copy; 2025 DSI &mdash; Defender Security Integrator. Technical consulting & systems integration.</p>
+</footer>
+
+<script>
+    const OFFER_PASSWORD = "DSIntegro2000";
+    const ADMIN_PASSWORD = "Integraofer2026";
+
+    const translations = {
+        en: { nav_home: "Home", nav_services: "Services", nav_offers: "Offers", nav_contacts: "Contacts", nav_admin: "Admin", home_title: "Technology. Partnership. Integration.", home_subtitle: "International platform for industrial and technological projects in Europe.", home_who_title: "Who we are", home_who_text: "Team of technical consultants and project managers.", home_value_title: "Our value", home_value_text: "Reducing risks at the intersection of jurisdictions.", services_title: "What we do", service1: "Technical audit", service2: "Integration architecture", service3: "Technical documentation", service4: "Project coordination", service5: "Project management", service6: "Quality supervision", hubs_title: "Logistics hubs", offers_title: "Offers", contacts_title: "Contacts", office_title: "Office", office_location: "Warsaw, Poland", admin_title: "Admin Panel", upload_offer: "Upload offer", backup_title: "Backup", backup_download: "Download backup", backup_restore: "Restore from backup", offers_list_title: "Offers list", requests_title: "Access requests", request_access_title: "Request access", login_btn: "Login", logout_btn: "Logout", send_btn: "Send", close_btn: "Close", upload_btn: "Upload", request_access: "Request access" },
+        ru: { nav_home: "Главная", nav_services: "Услуги", nav_offers: "Оферы", nav_contacts: "Контакты", nav_admin: "Админ", home_title: "Технологии. Партнёрство. Интеграция.", home_subtitle: "Международная платформа по развитию производственных и технологических проектов в Европе.", home_who_title: "Кто мы", home_who_text: "Команда технических консультантов и проектных менеджеров.", home_value_title: "Наша ценность", home_value_text: "Снижаем риски на стыке юрисдикций.", services_title: "Что мы делаем", service1: "Технический аудит", service2: "Архитектура интеграции", service3: "Техническая документация", service4: "Координация проектов", service5: "Управление проектами", service6: "Контроль качества", hubs_title: "Логистические хабы", offers_title: "Оферы", contacts_title: "Контакты", office_title: "Офис", office_location: "Варшава, Польша", admin_title: "Панель администратора", upload_offer: "Загрузить офер", backup_title: "Резервное копирование", backup_download: "Скачать бекап", backup_restore: "Восстановить из бекапа", offers_list_title: "Список оферов", requests_title: "Запросы доступа", request_access_title: "Запросить доступ", login_btn: "Войти", logout_btn: "Выйти", send_btn: "Отправить", close_btn: "Закрыть", upload_btn: "Загрузить", request_access: "Запросить доступ" },
+        uk: { nav_home: "Головна", nav_services: "Послуги", nav_offers: "Офери", nav_contacts: "Контакти", nav_admin: "Адмін", home_title: "Технології. Партнерство. Інтеграція.", home_subtitle: "Міжнародна платформа для виробничих та технологічних проєктів у Європі.", home_who_title: "Хто ми", home_who_text: "Команда технічних консультантів та проєктних менеджерів.", home_value_title: "Наша цінність", home_value_text: "Знижуємо ризики на стику юрисдикцій.", services_title: "Що ми робимо", service1: "Технічний аудит", service2: "Архітектура інтеграції", service3: "Технічна документація", service4: "Координація проєктів", service5: "Управління проєктами", service6: "Контроль якості", hubs_title: "Логістичні хаби", offers_title: "Офери", contacts_title: "Контакти", office_title: "Офіс", office_location: "Варшава, Польща", admin_title: "Панель адміністратора", upload_offer: "Завантажити офер", backup_title: "Резервне копіювання", backup_download: "Завантажити бекап", backup_restore: "Відновити з бекапу", offers_list_title: "Список оферів", requests_title: "Запити доступу", request_access_title: "Запросити доступ", login_btn: "Увійти", logout_btn: "Вийти", send_btn: "Надіслати", close_btn: "Закрити", upload_btn: "Завантажити", request_access: "Запросити доступ" },
+        ar: { nav_home: "الرئيسية", nav_services: "الخدمات", nav_offers: "العروض", nav_contacts: "جهات الاتصال", nav_admin: "المشرف", home_title: "التكنولوجيا. الشراكة. التكامل.", home_subtitle: "منصة دولية للمشاريع الصناعية والتكنولوجية في أوروبا.", home_who_title: "من نحن", home_who_text: "فريق من المستشارين التقنيين ومديري المشاريع.", home_value_title: "قيمتنا", home_value_text: "تقليل المخاطر عند تقاطع الولايات القضائية.", services_title: "ماذا نفعل", service1: "المراجعة التقنية", service2: "هندسة التكامل", service3: "التوثيق التقني", service4: "تنسيق المشاريع", service5: "إدارة المشاريع", service6: "الإشراف على الجودة", hubs_title: "المراكز اللوجستية", offers_title: "العروض", contacts_title: "جهات الاتصال", office_title: "المكتب", office_location: "وارسو، بولندا", admin_title: "لوحة التحكم", upload_offer: "تحميل العرض", backup_title: "النسخ الاحتياطي", backup_download: "تحميل النسخة", backup_restore: "استعادة من النسخة", offers_list_title: "قائمة العروض", requests_title: "طلبات الوصول", request_access_title: "طلب الوصول", login_btn: "دخول", logout_btn: "خروج", send_btn: "إرسال", close_btn: "إغلاق", upload_btn: "رفع", request_access: "طلب الوصول" },
+        pl: { nav_home: "Strona główna", nav_services: "Usługi", nav_offers: "Oferty", nav_contacts: "Kontakty", nav_admin: "Admin", home_title: "Technologia. Partnerstwo. Integracja.", home_subtitle: "Międzynarodowa platforma projektów przemysłowych i technologicznych w Europie.", home_who_title: "Kim jesteśmy", home_who_text: "Zespół doradców technicznych i managerów projektów.", home_value_title: "Nasza wartość", home_value_text: "Zmniejszamy ryzyko na styku jurysdykcji.", services_title: "Co robimy", service1: "Audyt techniczny", service2: "Architektura integracji", service3: "Dokumentacja techniczna", service4: "Koordynacja projektów", service5: "Zarządzanie projektami", service6: "Nadzór jakości", hubs_title: "Huby logistyczne", offers_title: "Oferty", contacts_title: "Kontakty", office_title: "Biuro", office_location: "Warszawa, Polska", admin_title: "Panel administratora", upload_offer: "Prześlij ofertę", backup_title: "Kopia zapasowa", backup_download: "Pobierz kopię", backup_restore: "Przywróć z kopii", offers_list_title: "Lista ofert", requests_title: "Prośby o dostęp", request_access_title: "Poproś o dostęp", login_btn: "Zaloguj", logout_btn: "Wyloguj", send_btn: "Wyślij", close_btn: "Zamknij", upload_btn: "Prześlij", request_access: "Poproś o dostęp" },
+        de: { nav_home: "Startseite", nav_services: "Dienstleistungen", nav_offers: "Angebote", nav_contacts: "Kontakte", nav_admin: "Admin", home_title: "Technologie. Partnerschaft. Integration.", home_subtitle: "Internationale Plattform für Industrie- und Technologieprojekte in Europa.", home_who_title: "Wer wir sind", home_who_text: "Team aus technischen Beratern und Projektmanagern.", home_value_title: "Unser Wert", home_value_text: "Reduzierung von Risiken an Schnittstellen verschiedener Rechtsordnungen.", services_title: "Was wir tun", service1: "Technisches Audit", service2: "Integrationsarchitektur", service3: "Technische Dokumentation", service4: "Projektkoordination", service5: "Projektmanagement", service6: "Qualitätsüberwachung", hubs_title: "Logistik-Hubs", offers_title: "Angebote", contacts_title: "Kontakte", office_title: "Büro", office_location: "Warschau, Polen", admin_title: "Admin-Panel", upload_offer: "Angebot hochladen", backup_title: "Backup", backup_download: "Backup herunterladen", backup_restore: "Backup wiederherstellen", offers_list_title: "Angebotsliste", requests_title: "Zugriffsanfragen", request_access_title: "Zugriff anfordern", login_btn: "Anmelden", logout_btn: "Abmelden", send_btn: "Senden", close_btn: "Schließen", upload_btn: "Hochladen", request_access: "Zugriff anfordern" },
+        fr: { nav_home: "Accueil", nav_services: "Services", nav_offers: "Offres", nav_contacts: "Contacts", nav_admin: "Admin", home_title: "Technologie. Partenariat. Intégration.", home_subtitle: "Plateforme internationale pour les projets industriels et technologiques en Europe.", home_who_title: "Qui sommes-nous", home_who_text: "Équipe de consultants techniques et chefs de projet.", home_value_title: "Notre valeur", home_value_text: "Réduction des risques à l'intersection des juridictions.", services_title: "Ce que nous faisons", service1: "Audit technique", service2: "Architecture d'intégration", service3: "Documentation technique", service4: "Coordination de projet", service5: "Gestion de projet", service6: "Supervision qualité", hubs_title: "Hubs logistiques", offers_title: "Offres", contacts_title: "Contacts", office_title: "Bureau", office_location: "Varsovie, Pologne", admin_title: "Panneau d'administration", upload_offer: "Télécharger une offre", backup_title: "Sauvegarde", backup_download: "Télécharger la sauvegarde", backup_restore: "Restaurer depuis la sauvegarde", offers_list_title: "Liste des offres", requests_title: "Demandes d'accès", request_access_title: "Demander l'accès", login_btn: "Se connecter", logout_btn: "Se déconnecter", send_btn: "Envoyer", close_btn: "Fermer", upload_btn: "Télécharger", request_access: "Demander l'accès" }
+    };
+
+    let currentLang = localStorage.getItem('language') || 'en';
+
+    function switchLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('language', lang);
+        document.documentElement.lang = lang;
+        if(lang === 'ar') document.body.style.direction = 'rtl';
+        else document.body.style.direction = 'ltr';
+        
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.getAttribute('data-key');
+            if(translations[lang][key]) {
+                if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[lang][key];
+                } else {
+                    el.textContent = translations[lang][key];
+                }
+            }
+        });
+        
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if(btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchLanguage(btn.getAttribute('data-lang')));
+    });
+
+    if(!localStorage.getItem('offers')) localStorage.setItem('offers', JSON.stringify([]));
+    if(!localStorage.getItem('accessRequests')) localStorage.setItem('accessRequests', JSON.stringify([]));
+
+    function showSection(name) {
+        document.querySelectorAll('main section').forEach(s => s.style.display = 'none');
+        document.getElementById(`${name}-section`).style.display = 'block';
+        if(name === 'offers') checkOffersAccess();
+        if(name === 'admin') checkAdminAuth();
+    }
+    
+    document.querySelectorAll('[data-section]').forEach(link => {
+        link.addEventListener('click', (e) => { e.preventDefault(); showSection(link.getAttribute('data-section')); });
+    });
+    showSection('home');
+
+    function checkOffersAccess() {
+        if(sessionStorage.getItem('offersAccess') === 'true') {
+            document.getElementById('passwordPrompt').style.display = 'none';
+            document.getElementById('offersListArea').style.display = 'block';
+            renderOffersList();
+        } else {
+            document.getElementById('passwordPrompt').style.display = 'block';
+            document.getElementById('offersListArea').style.display = 'none';
+        }
+    }
+    
+    document.getElementById('submitPasswordBtn').onclick = () => {
+        if(document.getElementById('accessPassword').value === OFFER_PASSWORD) {
+            sessionStorage.setItem('offersAccess', 'true');
+            checkOffersAccess();
+        } else alert('Wrong password');
+    };
+    
+    document.getElementById('logoutOffersBtn').onclick = () => {
+        sessionStorage.removeItem('offersAccess');
+        checkOffersAccess();
+    };
+
+    function renderOffersList() {
+        const offers = JSON.parse(localStorage.getItem('offers'));
+        const container = document.getElementById('offersListContainer');
+        if(!offers.length) { container.innerHTML = '<p>No offers available</p>'; return; }
+        let html = '<table><tr><th>Title</th><th>Description</th><th>Download</th></tr>';
+        offers.forEach(o => {
+            html += `<tr><td>${escapeHtml(o.title)}</td><td>${escapeHtml(o.desc)}</td><td><a href="${o.fileData}" download="${o.fileName}" class="btn-outline" style="padding:8px 16px;">Download</a></td></tr>`;
+        });
+        container.innerHTML = html + '</table>';
+    }
+
+    function checkAdminAuth() {
+        if(sessionStorage.getItem('adminAuth') === 'true') {
+            document.getElementById('adminAuth').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            renderAdminOffers();
+            renderAccessRequests();
+        } else {
+            document.getElementById('adminAuth').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+    }
+    
+    document.getElementById('adminLoginBtn').onclick = () => {
+        if(document.getElementById('adminPass').value === ADMIN_PASSWORD) {
+            sessionStorage.setItem('adminAuth', 'true');
+            checkAdminAuth();
+            document.getElementById('adminLink').style.display = 'inline';
+        } else alert('Wrong password');
+    };
+
+    function renderAdminOffers() {
+        const offers = JSON.parse(localStorage.getItem('offers'));
+        const container = document.getElementById('adminOffersList');
+        if(!offers.length) { container.innerHTML = '<p>No offers</p>'; return; }
+        let html = '<table><tr><th>Title</th><th>File</th><th>Action</th></tr>';
+        offers.forEach((o,i) => {
+            html += `<tr><td>${escapeHtml(o.title)}</td><td>${o.fileName}</td><td><button class="btn-outline" onclick="deleteOffer(${i})" style="padding:6px 12px;">Delete</button></td></tr>`;
+        });
+        container.innerHTML = html + '</table>';
+    }
+
+    window.deleteOffer = (idx) => {
+        let offers = JSON.parse(localStorage.getItem('offers'));
+        offers.splice(idx,1);
+        localStorage.setItem('offers',JSON.stringify(offers));
+        renderAdminOffers();
+        if(sessionStorage.getItem('offersAccess')==='true') renderOffersList();
+    };
+
+    document.getElementById('uploadOfferBtn').onclick = () => {
+        let title = document.getElementById('offerTitle').value;
+        let desc = document.getElementById('offerDesc').value;
+        let file = document.getElementById('offerFile').files[0];
+        if(!title || !file) { alert('Fill title and select file'); return; }
+        let reader = new FileReader();
+        reader.onload = (e) => {
+            let offers = JSON.parse(localStorage.getItem('offers'));
+            offers.push({ title, desc, fileName: file.name, fileData: e.target.result, date: new Date().toLocaleDateString() });
+            localStorage.setItem('offers',JSON.stringify(offers));
+            alert('Uploaded');
+            renderAdminOffers();
+            if(sessionStorage.getItem('offersAccess')==='true') renderOffersList();
+        };
+        reader.readAsDataURL(file);
+    };
+
+    document.getElementById('backupBtn').onclick = () => {
+        let data = {
+            offers: JSON.parse(localStorage.getItem('offers')),
+            accessRequests: JSON.parse(localStorage.getItem('accessRequests'))
+        };
+        let blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+        let a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `dsi_backup_${new Date().toISOString().slice(0,19)}.json`;
+        a.click();
+    };
+    
+    document.getElementById('restoreBtn').onclick = () => document.getElementById('restoreFileInput').click();
+    
+    document.getElementById('restoreFileInput').onchange = (e) => {
+        let file = e.target.files[0];
+        if(!file) return;
+        let reader = new FileReader();
+        reader.onload = (ev) => {
+            try {
+                let data = JSON.parse(ev.target.result);
+                if(data.offers) localStorage.setItem('offers',JSON.stringify(data.offers));
+                if(data.accessRequests) localStorage.setItem('accessRequests',JSON.stringify(data.accessRequests));
+                alert('Backup restored');
+                renderAdminOffers();
+                renderAccessRequests();
+                if(sessionStorage.getItem('offersAccess')==='true') renderOffersList();
+            } catch(e) {
+                alert('Invalid file');
+            }
+        };
+        reader.readAsText(file);
+    };
+
+    function renderAccessRequests() {
+        let reqs = JSON.parse(localStorage.getItem('accessRequests'));
+        let container = document.getElementById('accessRequestsList');
+        if(!reqs.length) { container.innerHTML = '<p>No requests</p>'; return; }
+        let html = '<table><tr><th>Name</th><th>Company</th><th>Email</th><th>Date</th></tr>';
+        reqs.forEach(r => {
+            html += `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.company)}</td><td>${escapeHtml(r.email)}</td><td>${r.date}</td></tr>`;
+        });
+        container.innerHTML = html + '</table>';
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m==='&') return '&amp;';
+            if(m==='<') return '&lt;';
+            if(m==='>') return '&gt;';
+            return m;
+        });
+    }
+
+    const modal = document.getElementById('accessModal');
+    document.getElementById('requestAccessBtn').onclick = (e) => { e.preventDefault(); modal.style.display = 'flex'; };
+    document.getElementById('closeModalBtn').onclick = () => modal.style.display = 'none';
+    
+    document.getElementById('sendRequestBtn').onclick = () => {
+        let name = document.getElementById('reqName').value;
+        let company = document.getElementById('reqCompany').value;
+        let email = document.getElementById('reqEmail').value;
+        if(!name || !company || !email) { alert('Fill all fields'); return; }
+        let reqs = JSON.parse(localStorage.getItem('accessRequests'));
+        reqs.push({name, company, email, date: new Date().toLocaleString()});
+        localStorage.setItem('accessRequests',JSON.stringify(reqs));
+        alert('Request sent');
+        modal.style.display = 'none';
+        renderAccessRequests();
+    };
+
+    setInterval(() => {
+        if(sessionStorage.getItem('adminAuth')==='true')
+            document.getElementById('adminLink').style.display = 'inline';
+        else
+            document.getElementById('adminLink').style.display = 'none';
+    }, 500);
+
+    switchLanguage(currentLang);
+</script>
+
+</body>
+</html>
